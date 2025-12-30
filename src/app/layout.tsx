@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import { Geist, Geist_Mono } from 'next/font/google'; // Corrected import for Geist
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"; // Added Toaster
+import { Analytics } from '@vercel/analytics/next';
 
 const geistSans = Geist({ // Corrected usage
   variable: '--font-geist-sans',
@@ -29,6 +30,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
